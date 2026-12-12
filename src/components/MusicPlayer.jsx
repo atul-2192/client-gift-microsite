@@ -68,6 +68,25 @@ export default function MusicPlayer() {
     return engine.current
   }
 
+  // The magic gate asks for the music to start once the heart opens.
+  const playingRef = useRef(false)
+  playingRef.current = playing
+  useEffect(() => {
+    const onPlay = async () => {
+      if (playingRef.current) return
+      setHint(false)
+      try {
+        await (await getEngine()).play()
+        setPlaying(true)
+      } catch {
+        setHint(true) // browser blocked autoplay: fall back to the hint bubble
+      }
+    }
+    window.addEventListener('soumya:play-music', onPlay)
+    return () => window.removeEventListener('soumya:play-music', onPlay)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   const toggle = async () => {
     setHint(false)
     const e = await getEngine()

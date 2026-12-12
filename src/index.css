@@ -465,3 +465,149 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 @keyframes eq { 50% { height: 100%; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 640px) { .music { right: 14px; bottom: 14px; } .music__btn { width: 50px; height: 50px; } }
+
+/* =========================================================
+   MAGIC GATE (login)
+   ========================================================= */
+.gate {
+  position: fixed; inset: 0; z-index: 2000;
+  display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 50% 38%, rgba(255, 77, 109, 0.35), transparent 70%),
+    radial-gradient(40% 40% at 15% 85%, rgba(199, 125, 255, 0.3), transparent 70%),
+    radial-gradient(40% 40% at 90% 10%, rgba(255, 143, 171, 0.25), transparent 70%),
+    linear-gradient(160deg, #2a0616 0%, #4a0b26 45%, #1c0410 100%);
+  color: #fff;
+  padding: 24px;
+}
+.gate__sky { position: absolute; inset: 0; pointer-events: none; }
+.gate__star { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: 0.15; transform: scale(0.6); } }
+.gate__float {
+  position: absolute; bottom: -40px; color: rgba(255, 143, 171, 0.35);
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+}
+.gate__card {
+  position: relative; width: min(440px, 100%);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.gate__heart { position: relative; width: 250px; height: 250px; display: grid; place-items: center; margin-bottom: 4px; }
+.gate__ring { position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px); animation: spinSlow 26s linear infinite; }
+.gate__ring text { fill: rgba(255, 214, 224, 0.75); font-family: var(--marker); font-size: 15px; letter-spacing: 3px; }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.gate__heart-svg { width: 170px; height: 155px; overflow: visible; filter: drop-shadow(0 18px 40px rgba(255, 77, 109, 0.55)); }
+.gate__keyglow { opacity: 0; transition: opacity 0.4s; }
+.gate__heart--typing .gate__keyglow { opacity: 0.45; }
+.gate__heart--casting .gate__keyglow { opacity: 1; animation: keyPulse 0.45s ease-in-out infinite alternate; }
+.gate__heart--success .gate__keyglow { opacity: 1; }
+.gate__heart--success .gate__keyhole circle:not(.gate__keyglow), .gate__heart--success .gate__keyhole path { fill: #fff6c9; transition: fill 0.3s; }
+.gate__heart--casting .gate__ring { animation-duration: 3s; }
+@keyframes keyPulse { to { transform: scale(1.25); transform-origin: 100px 78px; } }
+
+.gate__kicker { margin: 18px 0 0; font-family: var(--marker); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; color: var(--pink); }
+.gate__title {
+  margin: 4px 0 22px; font-family: var(--script); font-weight: 400;
+  font-size: clamp(2.8rem, 9vw, 3.8rem); line-height: 1.05;
+  background: linear-gradient(90deg, #fff, #ffd6e0, #fff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 30px rgba(255, 143, 171, 0.35);
+}
+.gate__form { width: 100%; display: grid; gap: 14px; }
+.gate__field {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px 6px 18px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 214, 224, 0.35);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.gate__field:focus-within { border-color: var(--pink); box-shadow: 0 0 0 5px rgba(255, 143, 171, 0.18), 0 0 40px rgba(255, 77, 109, 0.35); }
+.gate__field.is-wrong { border-color: #ffd166; }
+.gate__wand { font-size: 1.2rem; }
+.gate__field input {
+  flex: 1; min-width: 0; padding: 12px 0; border: 0; outline: 0; background: transparent;
+  color: #fff; font: 500 1.05rem var(--sans); letter-spacing: 0.06em;
+}
+.gate__field input::placeholder { color: rgba(255, 214, 224, 0.55); font-style: italic; letter-spacing: 0.02em; }
+.gate__eye { width: 40px; height: 40px; border-radius: 50%; font-size: 1.05rem; transition: background 0.3s; }
+.gate__eye:hover { background: rgba(255, 255, 255, 0.12); }
+.gate__spark { position: absolute; top: 0; pointer-events: none; color: #ffd166; font-size: 1rem; text-shadow: 0 0 8px #ffd166; }
+.gate__cast {
+  position: relative; overflow: hidden;
+  padding: 16px 24px; border-radius: 999px;
+  font-weight: 600; font-size: 1.02rem; letter-spacing: 0.03em; color: #fff;
+  background: linear-gradient(135deg, var(--rose), var(--crimson) 60%, #7b1e5a);
+  box-shadow: 0 16px 40px -10px rgba(255, 77, 109, 0.7);
+}
+.gate__cast::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+  transform: translateX(-120%); animation: shimmer 2.8s ease-in-out infinite;
+}
+@keyframes shimmer { 60%, 100% { transform: translateX(120%); } }
+.gate__cast:disabled { cursor: default; opacity: 0.9; }
+.gate__casting span { animation: dot 1s infinite; }
+.gate__casting span:nth-child(2) { animation-delay: 0.2s; }
+.gate__casting span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dot { 50% { opacity: 0; } }
+.gate__note { margin-top: 18px; font-family: var(--serif); font-style: italic; color: rgba(255, 214, 224, 0.65); font-size: 0.95rem; }
+
+/* =========================================================
+   OOPS (wrong spell)
+   ========================================================= */
+.oops {
+  position: fixed; inset: 0; z-index: 2000; overflow: hidden;
+  display: grid; place-items: center;
+  background: #ffe066; color: #3b0717;
+  padding: 24px;
+}
+.oops__rays {
+  position: absolute; left: 50%; top: 45%; width: 260vmax; height: 260vmax; translate: -50% -50%;
+  background: repeating-conic-gradient(from 0deg, #ffd23f 0deg 10deg, #ffe98a 10deg 20deg);
+  animation: spinSlow 30s linear infinite;
+}
+.oops__dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255, 77, 109, 0.28) 2px, transparent 2.5px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(circle at 50% 45%, transparent 25%, #000 75%);
+}
+.oops__rain { position: absolute; inset: 0; pointer-events: none; }
+.oops__rain span { position: absolute; top: -60px; animation: rainFall linear infinite; }
+@keyframes rainFall {
+  0% { transform: translateY(0) rotate(0); }
+  100% { transform: translateY(115vh) rotate(540deg); }
+}
+.oops__bubble {
+  position: absolute; z-index: 1;
+  padding: 8px 16px; border-radius: 20px;
+  font-family: var(--marker); font-size: clamp(1rem, 2.4vw, 1.5rem);
+  border: 3px solid #3b0717; box-shadow: 4px 4px 0 #3b0717;
+  pointer-events: none;
+}
+.oops__center { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 640px; }
+.oops__heart { width: min(240px, 55vw); height: auto; overflow: visible; filter: drop-shadow(6px 8px 0 rgba(59, 7, 23, 0.9)); }
+.oops__title {
+  margin: 14px 0 6px; font-family: var(--marker); font-weight: 400;
+  font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.05; color: #ff2d5f;
+  -webkit-text-stroke: 2px #3b0717; paint-order: stroke fill;
+  text-shadow: 4px 4px 0 #3b0717;
+}
+.oops__sub { margin: 0 0 26px; font-size: 1.1rem; font-weight: 500; line-height: 1.6; background: rgba(255,255,255,.75); padding: 8px 18px; border-radius: 14px; border: 2px solid #3b0717; }
+.oops__actions { height: 70px; display: grid; place-items: center; }
+.oops__retry {
+  padding: 15px 30px; border-radius: 999px;
+  font-family: var(--marker); font-size: 1.2rem; color: #fff;
+  background: #ff2d5f; border: 3px solid #3b0717; box-shadow: 5px 5px 0 #3b0717;
+  transition: box-shadow 0.15s, translate 0.15s;
+  white-space: nowrap;
+}
+.oops__retry:active { box-shadow: 1px 1px 0 #3b0717; translate: 4px 4px; }
+@media (max-width: 640px) {
+  .oops__bubble:nth-of-type(n + 6) { display: none; }
+  .gate__heart { width: 210px; height: 210px; }
+  .gate__heart-svg { width: 145px; height: 132px; }
+}
