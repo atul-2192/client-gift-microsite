@@ -1,5 +1,15 @@
 import { sha256 } from './sha256'
 
+// Fresh random value every page load — stored alongside tokens so a reload
+// generates a new nonce that never matches what's in storage → always starts
+// at FakeLanding after a refresh.
+const _pageNonce = crypto.randomUUID()
+
+// Storage key for the per-page nonce (sessionStorage).
+const _nk = sha256('soumya-page-nonce-key')
+// Storage key for the expiry timestamp (sessionStorage).
+const _ek = sha256('soumya-expiry-key')
+
 // Three independent storage slots.
 // _a and _b go into sessionStorage; _c goes into localStorage — different store.
 const _a = '97ff2b5836de03435a882d61a8140d6eb563efff53289f539814f51e8aeced6a'
@@ -13,6 +23,8 @@ const _vc = sha256('soumya-token-slot-c-2026')
 
 // Valid only when sha256(all three joined) equals this.
 const _proof = sha256(_va + _vb + _vc)
+
+export const SESSION_MS = 15 * 60 * 1000  // 15 minutes
 
 // Keys that look plausible but that the app never sets.
 // Setting any of them (from the console or elsewhere) trips the wire.
@@ -33,6 +45,14 @@ function _isTrapped() {
 
 export function readUnlocked() {
   if (_isTrapped()) return 'trapped'
+
+  // Nonce must match this exact page load — resets on every refresh.
+  if (_ss().getItem(_nk) !== _pageNonce) return false
+
+  // Expiry check — returns false (not 'trapped') so the user just goes back to chess.
+  const exp = Number(_ss().getItem(_ek))
+  if (!exp || Date.now() > exp) return false
+
   const va = _ss().getItem(_a)
   const vb = _ss().getItem(_b)
   const vc = _ls().getItem(_c)   // localStorage — not sessionStorage
@@ -41,12 +61,16 @@ export function readUnlocked() {
 }
 
 export function writeUnlocked() {
+  _ss().setItem(_nk, _pageNonce)
+  _ss().setItem(_ek, String(Date.now() + SESSION_MS))
   _ss().setItem(_a, _va)
   _ss().setItem(_b, _vb)
   _ls().setItem(_c, _vc)         // localStorage — not sessionStorage
 }
 
 export function clearUnlocked() {
+  _ss().removeItem(_nk)
+  _ss().removeItem(_ek)
   _ss().removeItem(_a)
   _ss().removeItem(_b)
   _ls().removeItem(_c)

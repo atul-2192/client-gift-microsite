@@ -13,7 +13,7 @@ import { FallingPetals, CursorTrail, Loader } from './components/Ambient'
 import FakeLanding from './gate/FakeLanding'
 import MagicGate from './gate/MagicGate'
 import Oops from './gate/Oops'
-import { readUnlocked, writeUnlocked, clearUnlocked } from './gate/unlock'
+import { readUnlocked, writeUnlocked, clearUnlocked, SESSION_MS } from './gate/unlock'
 
 const OOPS_HASH = '#/oops'
 
@@ -49,6 +49,17 @@ export default function App() {
   })
   const [attempts, setAttempts] = useState(0)
   const [chessCleared, setChessCleared] = useState(false)
+
+  // 15-minute session expiry — sends the user back to FakeLanding (chess board).
+  useEffect(() => {
+    if (!unlocked) return
+    const id = setTimeout(() => {
+      clearUnlocked()
+      setUnlocked(false)
+      setChessCleared(false)
+    }, SESSION_MS)
+    return () => clearTimeout(id)
+  }, [unlocked])
 
   // Real-time tamper detection — catches console manipulation without a page reload.
   // If a honeypot key appears in storage at any point, bounce to oops within 2 s.
