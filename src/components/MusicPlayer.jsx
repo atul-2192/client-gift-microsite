@@ -4,7 +4,7 @@ import { createLoveTheme } from './loveTheme'
 
 // Drop your own song at public/music/love.mp3 and it will be used instead
 // of the built-in music-box theme.
-const CUSTOM_SONG = '/music/love.mp3'
+const CUSTOM_SONG = `${import.meta.env.BASE_URL}music/love.mp3`
 
 async function hasCustomSong() {
   try {
