@@ -15,6 +15,6 @@ npm run dev
 - **Story chapters and wall notes:** edit `chapters` and `notes` in `src/data/photos.js`.
 - **Colours and fonts:** CSS variables at the top of `src/index.css`.
 
-**Live:** https://atul-2192.github.io/client-gift-microsite/
+**Live:** https://soumyapandey.in
 
 Built with Vite, React, framer-motion, three.js and @react-three/fiber/drei.
