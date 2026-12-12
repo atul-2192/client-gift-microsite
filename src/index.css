@@ -611,3 +611,243 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   .gate__heart { width: 210px; height: 210px; }
   .gate__heart-svg { width: 145px; height: 132px; }
 }
+
+/* ── Fake Landing ─────────────────────────────────────────── */
+.fl {
+  min-height: 100vh;
+  background: #0a0f1e;
+  color: #cbd5e1;
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+.fl-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid #1e293b;
+  position: sticky;
+  top: 0;
+  background: #0a0f1e;
+  z-index: 10;
+}
+
+.fl-nav__logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.fl-nav__cursor {
+  animation: fl-blink 1.1s step-end infinite;
+}
+
+.fl-nav__links {
+  display: flex;
+  gap: 1.75rem;
+}
+
+.fl-nav__links a {
+  color: #64748b;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+
+.fl-nav__links a:hover { color: #38bdf8; }
+
+.fl-hero {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 5rem 2rem 3rem;
+}
+
+.fl-hero__prompt {
+  color: #34d399;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.fl-hero__name {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: #f1f5f9;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.fl-hero__role {
+  color: #94a3b8;
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+
+.fl-hero__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fl-tag {
+  padding: 0.2rem 0.7rem;
+  border-radius: 9999px;
+  background: #1e293b;
+  color: #38bdf8;
+  font-size: 0.75rem;
+  border: 1px solid #334155;
+}
+
+.fl-section {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  border-top: 1px solid #1e293b;
+}
+
+.fl-section__title {
+  font-size: 1rem;
+  color: #38bdf8;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.fl-section__body {
+  color: #94a3b8;
+  line-height: 1.75;
+  max-width: 42rem;
+  margin-bottom: 0;
+}
+
+.fl-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.fl-card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  transition: border-color 0.2s;
+}
+
+.fl-card:hover { border-color: #38bdf8; }
+
+.fl-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.fl-card__name {
+  color: #38bdf8;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.fl-card__desc {
+  color: #64748b;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.fl-card__footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.fl-card__lang { color: #a78bfa; }
+.fl-card__stars { color: #475569; }
+
+/* Chess board — chess.com style */
+.fl-board {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.fl-board__frame {
+  background: #302e2b;
+  padding: 18px;
+  border-radius: 6px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.fl-board__inner {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: min(488px, 84vw);
+  height: min(488px, 84vw);
+  outline: 2px solid #1a1714;
+}
+
+.fl-sq {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  /* lock the square to its grid cell — nothing inside can resize it */
+  min-width: 0;
+  min-height: 0;
+}
+
+.fl-sq--l { background: #eedab0; }
+.fl-sq--d { background: #769656; }
+
+.fl-sq--selected { background: #f6f669 !important; }
+.fl-sq:active { filter: brightness(0.88); }
+
+.fl-piece {
+  /* Noto Sans Symbols 2 renders chess glyphs cleanly on all platforms */
+  font-family: 'Noto Sans Symbols 2', 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
+  font-size: clamp(22px, 7vw, 52px);
+  line-height: 1;
+  pointer-events: none;
+  /* paint-order makes the stroke sit behind the fill for crisp edges */
+  paint-order: stroke fill;
+}
+
+.fl-piece--w {
+  color: #fff;
+  -webkit-text-stroke: 1.8px #2d2d2d;
+}
+
+.fl-piece--b {
+  color: #1a1a1a;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.5);
+}
+
+.fl-coord {
+  position: absolute;
+  font-size: clamp(9px, 1.6vw, 13px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.fl-coord--rank { top: 3px; left: 4px; }
+.fl-coord--file { bottom: 3px; right: 4px; }
+
+.fl-sq--l .fl-coord { color: #769656; }
+.fl-sq--d .fl-coord { color: #eedab0; }
+
+.fl-footer {
+  text-align: center;
+  padding: 2rem;
+  color: #334155;
+  font-size: 0.75rem;
+  border-top: 1px solid #1e293b;
+  margin-top: 2rem;
+}
+
+@keyframes fl-blink {
+  50% { opacity: 0; }
+}
