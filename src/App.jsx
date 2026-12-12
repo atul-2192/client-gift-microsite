@@ -10,7 +10,7 @@ import Footer from './components/Footer'
 import Lightbox from './components/Lightbox'
 import MusicPlayer from './components/MusicPlayer'
 import { FallingPetals, CursorTrail, Loader } from './components/Ambient'
-import FakeLanding from './gate/FakeLanding'
+import Portfolio from './gate/Portfolio'
 import MagicGate from './gate/MagicGate'
 import Oops from './gate/Oops'
 import { readUnlocked, writeUnlocked, clearUnlocked, SESSION_MS } from './gate/unlock'
@@ -118,7 +118,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence mode="wait">
-        {screen === 'landing' && <FakeLanding key="landing" onUnlock={onChessSuccess} />}
+        {screen === 'landing' && <Portfolio key="landing" onUnlock={onChessSuccess} />}
         {screen === 'gate' && <MagicGate key="gate" onSuccess={onSuccess} onFail={onFail} />}
         {screen === 'oops' && <Oops key="oops" onRetry={onRetry} attempts={Math.max(attempts, 1)} />}
       </AnimatePresence>

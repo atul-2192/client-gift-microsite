@@ -2,7 +2,7 @@ import { sha256 } from './sha256'
 
 // Fresh random value every page load — stored alongside tokens so a reload
 // generates a new nonce that never matches what's in storage → always starts
-// at FakeLanding after a refresh.
+// at the Portfolio page after a refresh.
 const _pageNonce = crypto.randomUUID()
 
 // Storage key for the per-page nonce (sessionStorage).

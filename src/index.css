@@ -679,7 +679,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .fl-hero__role {
   color: #94a3b8;
   font-size: 1.05rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
 }
 
 .fl-hero__stack {
@@ -838,6 +838,86 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 
 .fl-sq--l .fl-coord { color: #769656; }
 .fl-sq--d .fl-coord { color: #eedab0; }
+
+/* legal move hints */
+.fl-sq--hint::after {
+  content: '';
+  position: absolute;
+  width: 32%;
+  height: 32%;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.19);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fl-sq--hint-cap::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 5px solid rgba(0,0,0,0.2);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* avatar */
+.fl-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffd6e0;
+  border: 2.5px solid #334155;
+  flex-shrink: 0;
+}
+
+.fl-hero__top {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+/* opening name */
+.fl-chess-wrap { display: flex; flex-direction: column; align-items: center; }
+
+.fl-chess-meta {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.fl-chess-meta__label {
+  color: #475569;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+}
+
+.fl-chess-meta__name {
+  color: #38bdf8;
+}
+
+/* footer links */
+.fl-footer__links {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.fl-footer__links a {
+  color: #475569;
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: color 0.2s;
+}
+
+.fl-footer__links a:hover { color: #94a3b8; }
 
 .fl-footer {
   text-align: center;
